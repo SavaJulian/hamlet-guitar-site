@@ -41,6 +41,14 @@ const videos: Video[] = [
     title: 'Van dichtbij',
     meta: '1 minuut',
   },
+  {
+    kind: 'file',
+    href: withBase('/media/hamlet-live-optreden.mp4'),
+    poster: 'media/video-live-optreden.webp',
+    ratio: '1.7778',
+    title: 'Flamencogitaar tijdens een optreden',
+    meta: '36 seconden',
+  },
 ];
 ---
 
@@ -82,9 +90,28 @@ const videos: Video[] = [
     <div class="shell">
       <div class="section-head" data-reveal>
         <h2 id="videos-heading">Bekijk Hamlet live</h2>
-        <p>Drie opnames, zodat je hoort wat je boekt.</p>
+        <p>Video’s en foto’s van optredens.</p>
       </div>
-      <VideoGallery videos={videos} />
+      <VideoGallery videos={videos}>
+        <div class="performance-photos" data-reveal>
+          <img
+            src={withBase('/media/hamlet-optreden-gitaar.webp')}
+            width="960"
+            height="720"
+            alt="Hamlet speelt gitaar bij het raam"
+            loading="lazy"
+            decoding="async"
+          />
+          <img
+            src={withBase('/media/hamlet-optreden-cafe.webp')}
+            width="960"
+            height="540"
+            alt="Hamlet kijkt op van zijn gitaar tijdens het optreden"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </VideoGallery>
     </div>
   </section>
 
@@ -129,3 +156,32 @@ const videos: Video[] = [
     </div>
   </section>
 </SiteLayout>
+
+<style>
+  .performance-photos {
+    display: grid;
+    grid-column: span 2;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(18px, 2.2vw, 28px);
+    align-self: start;
+  }
+
+  .performance-photos img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 24px;
+    object-fit: cover;
+  }
+
+  @media (max-width: 600px) {
+    .performance-photos {
+      grid-column: auto;
+      gap: 12px;
+    }
+
+    .performance-photos img {
+      border-radius: 16px;
+    }
+  }
+</style>

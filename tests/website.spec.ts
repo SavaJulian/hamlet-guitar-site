@@ -425,7 +425,7 @@ test('videos open in a dialog, and YouTube is only contacted after a click', asy
   });
   await page.goto('/');
   const tiles = page.locator('a[data-video]');
-  await expect(tiles).toHaveCount(3);
+  await expect(tiles).toHaveCount(4);
   const dialog = page.locator('#video-dialog');
   await expect(dialog).toBeHidden();
 
@@ -442,6 +442,14 @@ test('videos open in a dialog, and YouTube is only contacted after a click', asy
   await expect(dialog.locator('video')).toHaveCount(0);
   await expect(stage).toBeFocused();
   expect(youtubeRequests).toHaveLength(0);
+
+  const newPerformance = page.getByRole('link', { name: 'Speel af: Flamencogitaar tijdens een optreden' });
+  await expect(page.locator('#videos .performance-photos img')).toHaveCount(2);
+  await newPerformance.click();
+  await expect(dialog).toHaveAccessibleName('Flamencogitaar tijdens een optreden');
+  await expect(dialog.locator('video')).toHaveAttribute('src', /\/media\/hamlet-live-optreden\.mp4$/);
+  await page.keyboard.press('Escape');
+  await expect(newPerformance).toBeFocused();
 
   await tiles.first().click();
   await expect(dialog.locator('iframe')).toHaveAttribute(

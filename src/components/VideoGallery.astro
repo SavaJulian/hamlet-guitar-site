@@ -43,6 +43,7 @@ const { videos } = Astro.props;
       </div>
     ))
   }
+  <slot />
 </div>
 <dialog class="video-dialog" id="video-dialog" aria-label="Video">
   <button class="dialog-close" type="button" aria-label="Video sluiten"><Icon name="close" size={22} /></button>
