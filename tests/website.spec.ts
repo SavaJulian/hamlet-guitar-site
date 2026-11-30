@@ -444,7 +444,7 @@ test('videos open in a dialog, and YouTube is only contacted after a click', asy
   expect(youtubeRequests).toHaveLength(0);
 
   const newPerformance = page.getByRole('link', { name: 'Speel af: Flamencogitaar tijdens een optreden' });
-  await expect(page.locator('#videos .performance-photos img')).toHaveCount(2);
+  await expect(page.locator('#videos img')).toHaveCount(4);
   await newPerformance.click();
   await expect(dialog).toHaveAccessibleName('Flamencogitaar tijdens een optreden');
   await expect(dialog.locator('video')).toHaveAttribute('src', /\/media\/hamlet-live-optreden\.mp4$/);

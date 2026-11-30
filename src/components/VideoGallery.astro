@@ -18,7 +18,7 @@ interface Props {
 const { videos } = Astro.props;
 ---
 
-<div class:list={['video-grid', { 'video-grid-two': videos.length === 2 }]}>
+<div class:list={['video-grid', { 'video-grid-two': videos.length === 2 || videos.length === 4 }]}>
   {
     videos.map((video, index) => (
       <div class="video-tile" data-reveal style={`--i:${index}`}>
@@ -43,7 +43,6 @@ const { videos } = Astro.props;
       </div>
     ))
   }
-  <slot />
 </div>
 <dialog class="video-dialog" id="video-dialog" aria-label="Video">
   <button class="dialog-close" type="button" aria-label="Video sluiten"><Icon name="close" size={22} /></button>
