@@ -3,6 +3,7 @@ import '@fontsource-variable/unbounded';
 import '@fontsource-variable/onest';
 import '../styles/klankgat.css';
 import Brand from '../components/Brand.astro';
+import ClarityConsent from '../components/ClarityConsent.astro';
 import Icon from '../components/Icon.astro';
 import { absoluteUrl, withBase } from '../lib/site';
 
@@ -80,6 +81,7 @@ const nav = [
         <a href={action.href}>{action.label} <Icon name="arrow" size={18} /></a>
       </nav>
     </header>
+    <ClarityConsent />
     <main id="main">
       <slot />
     </main>
@@ -95,7 +97,12 @@ const nav = [
         </div>
         <div class="footer-bottom">
           <span>© {new Date().getFullYear()} Hamlet · Merksem, Antwerpen</span>
-          <a href={withBase('/privacy/')}>Privacy</a>
+          <div class="footer-privacy">
+            <a href={withBase('/privacy/')}>Privacy</a>
+            <button type="button" data-analytics-settings aria-controls="analytics-consent" hidden>
+              Cookie-instellingen
+            </button>
+          </div>
         </div>
       </div>
     </footer>

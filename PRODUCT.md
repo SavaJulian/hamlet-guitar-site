@@ -58,4 +58,4 @@ The booking form collects required name or business name, email and telephone, p
 
 Both use a native POST to the same activated opaque FormSubmit endpoint, through repository variable `LESSON_FORM_ENDPOINT` and build variable `PUBLIC_LESSON_FORM_ENDPOINT`, with different subjects and thank-you pages (`/bedankt-boeking/`, `/bedankt/`). Local configuration stays in ignored `.env`. The endpoint validator rejects addresses exposed in URLs. The receiving address must remain absent from public source, HTML, documentation and URLs.
 
-The privacy page explains provider processing and the YouTube video. No analytics, tracking pixels, account system or own lead database is present. Actual inbox receipt is verified separately from form activation, browser tests or the thank-you pages.
+The privacy page explains provider processing, the YouTube video and optional Microsoft Clarity analytics. Clarity loads after consent, with both inquiry forms masked. Actual inbox receipt is verified separately from form activation, browser tests or the thank-you pages.

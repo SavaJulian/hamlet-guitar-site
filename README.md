@@ -50,7 +50,9 @@ The teacher and practice sections use different generated conceptual images: `le
 
 Every “Plan je gratis les” action and “Maak kennis met Hamlet” leads to `#contact`. Lesson rows preselect `#lesson-interest`. The light form panel sits inside the dark contact section. On mobile, the form comes before the route information; the floating lesson action hides while the hero's primary action or contact section is visible.
 
-`src/components/LessonForm.astro` requests name and email, with optional phone, experience/interest and message. Submission requests a lesson time, not a confirmed booking. The verified telephone number remains a fallback. The site has no analytics, tracking pixels, account system or own lead database.
+`src/components/LessonForm.astro` requests name and email, with optional phone, experience/interest and message. Submission requests a lesson time, not a confirmed booking. The verified telephone number remains a fallback.
+
+The build for `gitaarmethamlet.be` includes Microsoft Clarity project `zpx4aozsje`. The tag loads after visitors opt in to analytics. Visitors can change this choice via **Cookie-instellingen** in the footer. Both inquiry forms are masked in Clarity.
 
 Native `POST` uses an activated opaque FormSubmit endpoint. GitHub repository variable `LESSON_FORM_ENDPOINT` supplies `PUBLIC_LESSON_FORM_ENDPOINT` during builds; local development uses the latter in ignored `.env`. `src/lib/lessonForm.ts` accepts only an anonymous HTTPS FormSubmit identifier and rejects exposed-email URLs without logging the rejected value. The receiving address remains private and absent from public source, HTML, documentation and URLs.
 

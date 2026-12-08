@@ -1,0 +1,174 @@
+---
+import { withBase } from '../lib/site';
+
+const projectId = Astro.site?.hostname === 'gitaarmethamlet.be' ? 'zpx4aozsje' : undefined;
+---
+
+{
+  projectId && (
+    <aside id="analytics-consent" data-clarity-project={projectId} aria-label="Analytische cookies" hidden>
+      <div class="shell consent-content">
+        <p>
+          Mogen we met Microsoft Clarity je bezoek meten en opnemen om de site te verbeteren?{' '}
+          <a href={withBase('/privacy/#statistieken')}>Privacybeleid</a>
+        </p>
+        <div class="consent-actions">
+          <button type="button" data-analytics-choice="denied">
+            Weigeren
+          </button>
+          <button type="button" data-analytics-choice="granted">
+            Toestaan
+          </button>
+        </div>
+      </div>
+    </aside>
+  )
+}
+
+<style>
+  aside {
+    background: var(--mist);
+    border-block: 1px solid var(--line);
+  }
+  .consent-content {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 24px;
+    padding-block: 12px;
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  p {
+    flex: 1 1 36rem;
+  }
+  a {
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .consent-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  button {
+    min-width: 104px;
+    min-height: 44px;
+    padding: 4px 14px;
+    border: 1px solid var(--ink);
+    border-radius: 24px;
+    background: var(--paper);
+    font-weight: 700;
+  }
+  button:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+</style>
+
+<script>
+  type Choice = 'denied' | 'granted';
+  type ConsentCall = ['consentv2', { ad_Storage: 'denied'; analytics_Storage: Choice }];
+  type Clarity = ((...args: ConsentCall) => void) & { q?: ConsentCall[] };
+
+  const preferenceKey = 'hamlet-analytics-consent';
+
+  function readChoice(): Choice | null {
+    try {
+      const value = localStorage.getItem(preferenceKey);
+      return value === 'granted' || value === 'denied' ? value : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function initConsent(notice: HTMLElement, projectId: string) {
+    const settings = document.querySelector<HTMLButtonElement>('[data-analytics-settings]');
+    const choices = notice.querySelectorAll<HTMLButtonElement>('[data-analytics-choice]');
+    const browser = window as Window & { clarity?: Clarity };
+    let tag: HTMLScriptElement | undefined;
+    let choice = readChoice();
+    let openedFromSettings = false;
+
+    function showNotice(visible: boolean) {
+      notice.hidden = !visible;
+      settings?.setAttribute('aria-expanded', String(visible));
+    }
+
+    function applyChoice() {
+      showNotice(choice === null);
+
+      if (choice === 'granted' && !tag) {
+        // Queue Consent Mode before the Clarity library starts. This site requests analytics consent.
+        const queue: Clarity = (...args) => {
+          (queue.q ??= []).push(args);
+        };
+        browser.clarity = queue;
+        queue('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+        tag = document.createElement('script');
+        tag.async = true;
+        tag.src = `https://www.clarity.ms/tag/${projectId}`;
+        document.head.append(tag);
+      }
+
+      if (choice !== 'granted' && tag) {
+        // Clarity clears its cookies on consent withdrawal. Reload to end cookieless collection too.
+        try {
+          browser.clarity?.('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' });
+        } finally {
+          window.location.reload();
+        }
+      }
+    }
+
+    for (const button of choices) {
+      button.addEventListener('click', () => {
+        const value = button.dataset.analyticsChoice;
+        if (value !== 'granted' && value !== 'denied') return;
+        choice = value;
+        try {
+          localStorage.setItem(preferenceKey, choice);
+        } catch {
+          // Browsers that block preference storage can still make a choice for the current page.
+        }
+        applyChoice();
+        if (openedFromSettings) settings?.focus();
+        openedFromSettings = false;
+      });
+    }
+
+    if (settings) {
+      settings.hidden = false;
+      settings.addEventListener('click', () => {
+        openedFromSettings = true;
+        showNotice(true);
+        choices[0]?.focus();
+      });
+    }
+
+    notice.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !openedFromSettings) return;
+      showNotice(choice === null);
+      settings?.focus();
+      openedFromSettings = false;
+    });
+
+    function syncChoice() {
+      choice = readChoice();
+      applyChoice();
+    }
+
+    window.addEventListener('storage', (event) => {
+      if (event.key === preferenceKey || event.key === null) syncChoice();
+    });
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) syncChoice();
+    });
+    applyChoice();
+  }
+
+  const notice = document.querySelector<HTMLElement>('[data-clarity-project]');
+  if (notice?.dataset.clarityProject) initConsent(notice, notice.dataset.clarityProject);
+</script>

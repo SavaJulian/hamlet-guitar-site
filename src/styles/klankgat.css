@@ -1102,13 +1102,15 @@ svg {
   font-weight: 600;
 }
 .footer-nav a,
-.footer-bottom a {
+.footer-privacy a,
+.footer-privacy button:not([hidden]) {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
 }
 .footer-nav a:hover,
-.footer-bottom a:hover {
+.footer-privacy a:hover,
+.footer-privacy button:hover {
   text-decoration: underline;
   text-decoration-color: var(--orange);
   text-decoration-thickness: 2px;
@@ -1124,6 +1126,16 @@ svg {
   border-top: 1px solid var(--ink);
   color: var(--grey);
   font-size: 15px;
+}
+.footer-privacy {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+.footer-privacy button {
+  padding: 0;
+  border: 0;
+  background: none;
 }
 
 /* Floating action on small screens, while no primary action is in view */

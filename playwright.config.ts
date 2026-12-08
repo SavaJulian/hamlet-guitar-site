@@ -20,6 +20,7 @@ export default defineConfig({
   },
   webServer: {
     command: 'bun run dev --host 127.0.0.1 --port 4321',
+    env: { SITE_URL: process.env.SITE_URL ?? 'https://gitaarmethamlet.be' },
     url: baseURL,
     reuseExistingServer: !process.env.CI,
     timeout: 30_000,

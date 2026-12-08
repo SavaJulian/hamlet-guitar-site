@@ -3,6 +3,7 @@ import '@fontsource-variable/unbounded';
 import '@fontsource-variable/onest';
 import '../styles/klankgat.css';
 import Brand from '../components/Brand.astro';
+import ClarityConsent from '../components/ClarityConsent.astro';
 import { withBase } from '../lib/site';
 
 interface Props {
@@ -25,12 +26,18 @@ const { title } = Astro.props;
   <body>
     <div class="simple-page">
       <header class="site-header"><div class="shell"><Brand /></div></header>
+      <ClarityConsent />
       <main class="simple-main"><slot /></main>
       <footer class="site-footer">
         <div class="shell">
           <div class="footer-bottom">
             <span>Hamlet · Merksem, Antwerpen</span>
-            <a href={withBase('/privacy/')}>Privacy</a>
+            <div class="footer-privacy">
+              <a href={withBase('/privacy/')}>Privacy</a>
+              <button type="button" data-analytics-settings aria-controls="analytics-consent" hidden>
+                Cookie-instellingen
+              </button>
+            </div>
           </div>
         </div>
       </footer>
