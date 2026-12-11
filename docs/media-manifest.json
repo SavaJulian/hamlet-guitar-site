@@ -129,6 +129,32 @@
           "sha256": "dc9434e78aaf42170e8449be8179b5f4c09e60fc9de4a88f5749fce013209d70",
           "source_type": "Frame at 34 s, cropped to 16:9"
         }
+      },
+      "hamlet-optreden-6605.mp4": {
+        "source": "IMG_6605.MOV from the Video's Gitaar folder supplied by Julian (25.21 s).",
+        "encoding": "libx264 slow crf22 maxrate2200k, original stereo AAC, faststart, source metadata stripped",
+        "dimensions": [1280, 720],
+        "bytes": 7838045,
+        "sha256": "ad5da64b90cd0da032204728df541316a99554c730d439d3793fcc5e450b4208",
+        "poster": {
+          "dimensions": [960, 540],
+          "bytes": 35250,
+          "sha256": "8cac06c05000d314e9ddc3cefb3dbcaf419d021bc7c475b3074aebce78a025a6",
+          "source_type": "Frame at 19 s, scaled to 960x540"
+        }
+      },
+      "hamlet-optreden-6517.mp4": {
+        "source": "IMG_6517.MOV from the Video's Gitaar folder supplied by Julian (53.61 s).",
+        "encoding": "scaled from 1920x1080, libx264 slow crf22 maxrate2200k, original stereo AAC, faststart, source metadata stripped",
+        "dimensions": [1280, 720],
+        "bytes": 13898009,
+        "sha256": "887d0c110faef57fce18951ff1543f499e1f7dbcfd1d5bead4eefffc5a4c0f9b",
+        "poster": {
+          "dimensions": [960, 540],
+          "bytes": 75100,
+          "sha256": "43d90ea7d28da04fab5c971fc40f878ab97405af410efbc6dee2c9f14b9df10e",
+          "source_type": "Frame at 6 s, scaled to 960x540"
+        }
       }
     },
     "generated_images": {

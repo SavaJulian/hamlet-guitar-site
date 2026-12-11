@@ -424,12 +424,11 @@ test('videos open in a dialog, and YouTube is only contacted after a click', asy
     await route.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><title>YouTube-test</title>' });
   });
   await page.goto('/');
-  const tiles = page.locator('a[data-video]');
-  await expect(tiles).toHaveCount(4);
+  await expect(page.locator('#videos a[data-video]')).toHaveCount(6);
   const dialog = page.locator('#video-dialog');
   await expect(dialog).toBeHidden();
 
-  const stage = tiles.nth(1);
+  const stage = page.getByRole('link', { name: 'Speel af: Live op het podium' });
   await expect(stage).toHaveAttribute('href', /\/media\/hamlet-podium\.mp4$/);
   await stage.click();
   await expect(dialog).toBeVisible();
@@ -444,14 +443,27 @@ test('videos open in a dialog, and YouTube is only contacted after a click', asy
   expect(youtubeRequests).toHaveLength(0);
 
   const newPerformance = page.getByRole('link', { name: 'Speel af: Flamencogitaar tijdens een optreden' });
-  await expect(page.locator('#videos img')).toHaveCount(4);
   await newPerformance.click();
   await expect(dialog).toHaveAccessibleName('Flamencogitaar tijdens een optreden');
   await expect(dialog.locator('video')).toHaveAttribute('src', /\/media\/hamlet-live-optreden\.mp4$/);
   await page.keyboard.press('Escape');
   await expect(newPerformance).toBeFocused();
 
-  await tiles.first().click();
+  for (const [title, clip] of [
+    ['Flamenco en applaus', '6605'],
+    ['Flamenco voor publiek', '6517'],
+  ]) {
+    const tile = page.getByRole('link', { name: `Speel af: ${title}` });
+    const src = new RegExp(`/media/hamlet-optreden-${clip}\\.mp4$`);
+    await expect(tile).toHaveAttribute('href', src);
+    await tile.click();
+    await expect(dialog).toHaveAccessibleName(title);
+    await expect(video).toHaveAttribute('src', src);
+    await page.keyboard.press('Escape');
+    await expect(tile).toBeFocused();
+  }
+
+  await page.getByRole('link', { name: 'Speel af: Rumba van Philip John Lee' }).click();
   await expect(dialog.locator('iframe')).toHaveAttribute(
     'src',
     'https://www.youtube-nocookie.com/embed/MEcC6SS83Bc?autoplay=1&rel=0'

@@ -17,6 +17,22 @@ const formFields = {
 };
 const videos: Video[] = [
   {
+    kind: 'file',
+    href: withBase('/media/hamlet-optreden-6605.mp4'),
+    poster: 'media/video-optreden-6605.webp',
+    ratio: '1.7778',
+    title: 'Flamenco en applaus',
+    meta: '25 seconden',
+  },
+  {
+    kind: 'file',
+    href: withBase('/media/hamlet-optreden-6517.mp4'),
+    poster: 'media/video-optreden-6517.webp',
+    ratio: '1.7778',
+    title: 'Flamenco voor publiek',
+    meta: '54 seconden',
+  },
+  {
     kind: 'youtube',
     youtube: 'MEcC6SS83Bc',
     href: 'https://youtu.be/MEcC6SS83Bc',
@@ -90,7 +106,7 @@ const videos: Video[] = [
     <div class="shell">
       <div class="section-head" data-reveal>
         <h2 id="videos-heading">Bekijk Hamlet live</h2>
-        <p>Vier opnames, zodat je hoort wat je boekt.</p>
+        <p>Zes opnames, zodat je hoort wat je boekt.</p>
       </div>
       <VideoGallery videos={videos} />
     </div>
